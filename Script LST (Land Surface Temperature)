@@ -1,0 +1,82 @@
+var modis01 = ee.ImageCollection("MODIS/006/MOD11A1")
+                  .filterDate('2021-01-01', '2021-01-31')
+                  .select('LST_Day_1km')
+                  .mean()
+                  .clip(ambon);
+                  
+var modis02 = ee.ImageCollection("MODIS/006/MOD11A1")
+                  .filterDate('2021-02-01', '2021-02-28')
+                  .select('LST_Day_1km')
+                  .mean()
+                  .clip(ambon);
+
+var modis03 = ee.ImageCollection("MODIS/006/MOD11A1")
+                  .filterDate('2021-03-01', '2021-03-31')
+                  .select('LST_Day_1km')
+                  .mean()
+                  .clip(ambon);
+                  
+var modis04 = ee.ImageCollection("MODIS/006/MOD11A1")
+                  .filterDate('2021-04-01', '2021-04-30')
+                  .select('LST_Day_1km')
+                  .mean()
+                  .clip(ambon);
+
+var modis05 = ee.ImageCollection("MODIS/006/MOD11A1")
+                  .filterDate('2021-05-01', '2021-05-31')
+                  .select('LST_Day_1km')
+                  .mean()
+                  .clip(ambon);
+                  
+var modis06 = ee.ImageCollection("MODIS/006/MOD11A1")
+                  .filterDate('2021-06-01', '2021-06-30')
+                  .select('LST_Day_1km')
+                  .mean()
+                  .clip(ambon);
+
+var modis07 = ee.ImageCollection("MODIS/006/MOD11A1")
+                  .filterDate('2021-07-01', '2021-07-31')
+                  .select('LST_Day_1km')
+                  .mean()
+                  .clip(ambon);
+                  
+var modis08 = ee.ImageCollection("MODIS/006/MOD11A1")
+                  .filterDate('2021-08-01', '2021-08-23')
+                  .select('LST_Day_1km')
+                  .mean()
+                  .clip(ambon);
+                  
+var modis7 = ee.ImageCollection("MODIS/006/MOD11A1")
+                  .filterDate('2020-07-01', '2020-07-31')
+                  .select('LST_Day_1km')
+                  .mean()
+                  .clip(ambon);
+                  
+var modis8 = ee.ImageCollection("MODIS/006/MOD11A1")
+                  .filterDate('2020-08-01', '2020-08-31')
+                  .select('LST_Day_1km')
+                  .mean()
+                  .clip(ambon);
+var celcius01 = modis01.multiply(0.02).subtract(273.15);
+var celcius02 = modis02.multiply(0.02).subtract(273.15);
+var celcius03 = modis03.multiply(0.02).subtract(273.15);
+var celcius04 = modis04.multiply(0.02).subtract(273.15);
+var celcius05 = modis05.multiply(0.02).subtract(273.15);
+var celcius06 = modis06.multiply(0.02).subtract(273.15);
+var celcius07 = modis07.multiply(0.02).subtract(273.15);
+var celcius08 = modis08.multiply(0.02).subtract(273.15);
+var celcius7 = modis7.multiply(0.02).subtract(273.15);
+var celcius8 = modis8.multiply(0.02).subtract(273.15);
+
+var suhuparam = {min: 20, max: 40,palette:['blue','green','yellow','orange','red']}; 
+
+Map.addLayer(celcius01, suhuparam,'SUHU RERATA BULAN 1');    
+Map.addLayer(celcius02, suhuparam,'SUHU RERATA BULAN 2');   
+Map.addLayer(celcius03, suhuparam,'SUHU RERATA BULAN 3');    
+Map.addLayer(celcius04, suhuparam,'SUHU RERATA BULAN 4'); 
+Map.addLayer(celcius05, suhuparam,'SUHU RERATA BULAN 5');    
+Map.addLayer(celcius06, suhuparam,'SUHU RERATA BULAN 6');   
+Map.addLayer(celcius07, suhuparam,'SUHU RERATA BULAN 7');    
+Map.addLayer(celcius08, suhuparam,'SUHU RERATA BULAN 8');    
+Map.addLayer(celcius7, suhuparam,'SUHU RERATA BULAN 7 2020');    
+Map.addLayer(celcius8, suhuparam,'SUHU RERATA BULAN 8 2020');  
